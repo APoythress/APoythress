@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+const {
+  title = 'Austin Poythress — Software Engineer',
+  description = 'Software engineer building useful software, connected systems, and the hardware they run on.'
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090b10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <slot />
+    <script is:inline>
+      const toggle = document.querySelector('[data-menu-toggle]');
+      const menu = document.querySelector('[data-menu]');
+      toggle?.addEventListener('click', () => {
+        const isOpen = menu?.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      });
+
+      const revealItems = document.querySelectorAll('[data-reveal]');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        });
+      }, { threshold: 0.08 });
+      revealItems.forEach((item) => observer.observe(item));
+    </script>
+  </body>
+</html>

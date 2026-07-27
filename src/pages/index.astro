@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+const featured = projects.filter((project) => project.featured);
+---
+<BaseLayout>
+  <main class="page-shell">
+    <Header />
+
+    <section class="hero">
+      <div class="hero-copy" data-reveal>
+        <div class="availability"><span class="status-dot"></span> Building thoughtful systems end to end</div>
+        <p class="kicker">SOFTWARE ENGINEER · PRODUCT BUILDER · MAKER</p>
+        <h1>I build useful software — and the systems around it.</h1>
+        <p class="hero-lede">I design web applications, mobile experiences, cloud architecture, and connected hardware. My favorite projects live where software meets the real world.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore projects</a>
+          <a class="button button-secondary" href="/resume.pdf">View résumé</a>
+        </div>
+        <div class="hero-meta">
+          <span>Based in Georgia</span><span>Open to remote work</span><span>Always learning</span>
+        </div>
+      </div>
+
+      <div class="terminal" data-reveal>
+        <div class="terminal-bar"><div><i></i><i></i><i></i></div><span>~/austin/portfolio</span></div>
+        <div class="terminal-body">
+          <p><span class="prompt">austin@portfolio</span>:<span class="path">~</span>$ whoami</p>
+          <p class="terminal-output">Software Engineer<br />Product Builder<br />AV Systems Nerd<br />Raspberry Pi Enthusiast</p>
+          <p><span class="prompt">austin@portfolio</span>:<span class="path">~</span>$ current-focus</p>
+          <p class="terminal-output accent">→ Building ProdControl AV<br />→ Prototyping networked intercom<br />→ Connecting software to hardware</p>
+          <p><span class="prompt">austin@portfolio</span>:<span class="path">~</span>$ <span class="cursor">█</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="signal-strip" aria-label="Engineering areas">
+      <span>WEB APPLICATIONS</span><span>MOBILE</span><span>CLOUD</span><span>NETWORKING</span><span>EMBEDDED SYSTEMS</span><span>PRODUCT DESIGN</span>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-heading" data-reveal>
+        <div><span class="eyebrow">Selected work</span><h2>Projects with real constraints.</h2></div>
+        <p>Not just screenshots and stack logos. Each project captures the problem, engineering decisions, and what I learned while building it.</p>
+      </div>
+      <div class="project-grid">
+        {featured.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </div>
+    </section>
+
+    <section class="section about-grid" id="about">
+      <div class="section-heading compact" data-reveal>
+        <span class="eyebrow">About</span>
+        <h2>I like projects that escape the browser.</h2>
+      </div>
+      <div class="about-copy" data-reveal>
+        <p>I’m a software engineer who enjoys taking ideas from vague problem statements to working products. That might mean designing a cloud-backed application, troubleshooting a network boundary, building an iOS collaboration flow, or fabricating an enclosure for a Raspberry Pi prototype.</p>
+        <p>I’m especially interested in tools that help people do complicated work more confidently. A lot of my side projects come from serving production teams in nonprofit and church environments, where reliability matters and interfaces need to work for both experts and volunteers.</p>
+        <div class="quote-card">“The best system is not the one with the most features. It is the one people trust when the room is full and the countdown hits zero.”</div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="section-heading" data-reveal>
+        <div><span class="eyebrow">Capabilities</span><h2>Broad enough to connect the dots.</h2></div>
+        <p>I work comfortably across application code, data, infrastructure, networking, and hardware prototypes.</p>
+      </div>
+      <div class="capability-grid">
+        <article data-reveal><span>01</span><h3>Application Development</h3><p>C# · .NET · React · TypeScript · Swift · SwiftUI</p></article>
+        <article data-reveal><span>02</span><h3>Cloud & Data</h3><p>Azure · SQL Server · CloudKit · Core Data · REST APIs</p></article>
+        <article data-reveal><span>03</span><h3>Infrastructure</h3><p>GitHub Actions · Networking · VLAN architecture · Ubiquiti</p></article>
+        <article data-reveal><span>04</span><h3>Hardware & Prototyping</h3><p>Raspberry Pi · RP2350 · Sensors · 3D printing · FreeCAD</p></article>
+      </div>
+    </section>
+
+    <section class="section current-panel" data-reveal>
+      <div>
+        <span class="eyebrow">Currently building</span>
+        <h2>ProdControl AV</h2>
+        <p>A modern operating layer for networked church production systems.</p>
+      </div>
+      <div class="build-meta">
+        <div><span>BRANCH</span><strong>feature/intercom-prototype</strong></div>
+        <div><span>LATEST WORK</span><strong>Hardware architecture + host prototype</strong></div>
+        <div><span>STATUS</span><strong class="success">● Active development</strong></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" data-reveal>
+      <span class="eyebrow">Contact</span>
+      <h2>Have a useful problem?</h2>
+      <p>I’m always interested in thoughtful software, product, infrastructure, and connected-device work.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="mailto:YOUR_EMAIL@example.com">Send an email</a>
+        <a class="button button-secondary" href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
+</BaseLayout>

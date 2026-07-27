@@ -1,0 +1,18 @@
+---
+const { project, index = 0 } = Astro.props;
+---
+<a class="project-card" href={`/projects/${project.slug}`} data-reveal>
+  <div class="project-card-top">
+    <span class="project-index">0{index + 1}</span>
+    <span class={`status-pill status-${project.status.toLowerCase()}`}>{project.status}</span>
+  </div>
+  <div class="project-card-copy">
+    <span class="eyebrow">{project.eyebrow}</span>
+    <h3>{project.name}</h3>
+    <p>{project.summary}</p>
+  </div>
+  <div class="tag-row">
+    {project.stack.slice(0, 4).map((item) => <span>{item}</span>)}
+  </div>
+  <div class="project-link">View case study <span>↗</span></div>
+</a>
