@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
 const featured = projects.filter((project) => project.featured);
+const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout>
   <main class="page-shell">
@@ -18,7 +19,7 @@ const featured = projects.filter((project) => project.featured);
         <p class="hero-lede">I design web applications, mobile experiences, cloud architecture, and connected hardware. My favorite projects live where software meets the real world.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore projects</a>
-          <a class="button button-secondary" href="/resume.pdf">View résumé</a>
+          <a class="button button-secondary" href={`${base}resume.pdf`}>View résumé</a>
         </div>
         <div class="hero-meta">
           <span>Based in Georgia</span><span>Open to remote work</span><span>Always learning</span>
