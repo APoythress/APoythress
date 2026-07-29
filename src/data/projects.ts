@@ -37,7 +37,7 @@ export const projects: Project[] = [
     ],
     challenge: 'Church production environments often rely on disconnected tools, and device-specific interfaces. The goal was to create one approachable operating surface that is accessible from anywhere to monitor and control production devices while keeping the system simple enough for non-technical users to understand.',
     approach: 'I structured the product around a clear device model and separation between monitoring, alerting, and future control capabilities. The system is designed to work cleanly across production networks while keeping the day-to-day interface calm and understandable.',
-    outcome: 'ProdControl AV is in active development and serves as the foundation for a broader suite of production technology tools.',
+    outcome: 'ProdControl AV is in active development and serves as the foundation for a broader suite of production technology tools. Currently in Beta testing with a local church, the system has already been used to monitor and control devices without having to be physically present.',
     featured: true
   },
   {
@@ -58,8 +58,8 @@ export const projects: Project[] = [
     ],
     challenge: 'Commercial intercom systems are reliable but can be expensive and rigid. I wanted to test whether a modular software-defined approach could provide practical communications for volunteer-driven production environments.',
     approach: 'The prototype separates the beltpack, transport, host, and management layers so each can evolve independently. Early testing prioritizes proving audio and control workflows before committing to final compute hardware.',
-    outcome: 'The project now has a defined architecture, phased hardware roadmap, and a path toward integration with the ProdControl AV ecosystem.',
-    featured: true
+    outcome: 'The project is currently in early planning phases with prototyping to begin Q4 2026. The goal is to demonstrate a practical, low-cost intercom system that can be deployed in live production environments and integrate into the ProdControl ecosystem.',
+    featured: false
   },
   {
     slug: 'shared-care-ios',
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     eyebrow: 'iOS + CloudKit',
     summary: 'A collaborative baby-care tracking app with shared records and predictive features.',
     description: 'An iOS application that lets multiple caregivers contribute to shared feeding data while maintaining a simple, low-friction experience.',
-    status: 'Active',
+    status: 'Completed',
     year: '2025–2026',
     role: 'iOS Engineer',
     stack: ['Swift', 'SwiftUI', 'Core Data', 'CloudKit'],
@@ -77,31 +77,30 @@ export const projects: Project[] = [
       'Real-time synchronized records',
       'Time-series based next-event prediction'
     ],
-    challenge: 'The app needed to make shared data feel immediate and effortless while respecting Apple account boundaries and CloudKit sharing behavior.',
+    challenge: 'My wife and I had our first baby. We had a feeding app but most content was behind a pay wall. So I built one myself! The app needed to make shared data feel immediate and effortless while respecting Apple account boundaries and CloudKit sharing behavior.',
     approach: 'I designed the data model around Core Data with CloudKit synchronization, then added explicit shared-store workflows and lightweight prediction based on recent event timing patterns.',
     outcome: 'The application demonstrates mobile product design, cloud synchronization, collaborative data modeling, and practical predictive logic.',
-    featured: true
+    featured: false
   },
   {
-    slug: 'weather-station',
-    name: 'Expandable Weather Station',
-    eyebrow: 'IoT platform',
-    summary: 'A modular Raspberry Pi weather station designed for future sensor expansion.',
-    description: 'A DIY environmental monitoring platform focused on maintainability, local ownership of data, and easy hardware expansion.',
-    status: 'Prototype',
+    slug: 'sprinkler-controller',
+    name: 'Sprinkler Controller',
+    eyebrow: 'Custom sprinkler system with iOS app',
+    summary: 'A sprinkler controller for up to 5 zones with a companion iOS app for scheduling and monitoring.',
+    description: 'A custom sprinkler controller that allows users to schedule watering for up to 5 zones and monitor system status from an iOS app.',
+    status: 'Active',
     year: '2026',
     role: 'Hardware / Software Engineer',
-    stack: ['Raspberry Pi', 'Python', 'Sensors', 'Time-series Data'],
+    stack: ['Raspberry Pi', 'Python', 'Sensors', 'Time-series Data', 'SwiftUI', 'Firebase'],
     highlights: [
-      'Modular sensor architecture',
-      'Local-first data collection',
-      'Expandable enclosure and wiring design',
-      'Planned dashboard integration'
+      'Custom sprinkler controller running off a raspberry pi with GPIO control for up to 5 zones',
+      'Companion iOS app for schedulding, monitoring, manual control, notifications, and zone configuration.',
+      'First iOS application to be fully published on the Apple App Store!'
     ],
-    challenge: 'Most consumer weather stations are closed systems. This project explores a maintainable platform where sensing, storage, and visualization can evolve independently.',
-    approach: 'The design emphasizes replaceable sensors, simple interfaces, and structured data so the station can grow from basic readings into a broader environmental platform.',
-    outcome: 'The architecture provides a practical foundation for future environmental sensing and visualization projects.',
-    featured: false
+    challenge: 'Many sprinkler controllers are either expensive or lack flexibility. I wanted to build a system that could be easily monitored and controlled from a mobile device while also being extensible for future sensor integration (i.e. soil moisture, rain detection, etc.).',
+    approach: 'Design a simple device that can toggle relays for each zone and report status back to a realtime db for mobile user interaction.',
+    outcome: 'This project is almost complete and is currently being used to water my personal lawn. In process of a full hardware upgrade and will be installing V2 of the system in the summer of 2026. The iOS app is fully functional and available on the Apple App Store.',
+    featured: true
   }
 ];
 
