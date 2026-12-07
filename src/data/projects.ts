@@ -99,7 +99,7 @@ export const projects: Project[] = [
     ],
     challenge: 'Many sprinkler controllers are either expensive or lack flexibility. I wanted to build a system that could be easily monitored and controlled from a mobile device while also being extensible for future sensor integration (i.e. soil moisture, rain detection, etc.).',
     approach: 'Design a simple device that can toggle relays for each zone and report status back to a realtime db for mobile user interaction.',
-    outcome: 'This project is almost complete and is currently being used to water my personal lawn. In process of a full hardware upgrade and will be installing V2 of the system in the summer of 2026. The iOS app is fully functional and available on the Apple App Store.',
+    outcome: 'V1 of this projuct is fully feature complete and is currently being used to water my personal lawn as well as some friends. The iOS app is fully functional and available on the Apple App Store. Custom PCB design is in process with an estimated completion date of summer of 2027.',
     featured: true
   }
 ];
